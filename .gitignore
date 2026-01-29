@@ -1,0 +1,19 @@
+# Dependencias de Node (Frontend)
+node_modules/
+dist/
+.env
+
+# Archivos de compilación Java (Backend)
+target/
+*.class
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store

@@ -1,0 +1,35 @@
+services:
+  # Base de datos compartida
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: mercado-db
+    environment:
+      POSTGRES_USER: Universidades
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: mercado_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mercado-net
+
+  # Interfaz gráfica para ver la base de datos (Opcional pero muy útil)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: mercado-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@tecmilenio.mx
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres-db
+    networks:
+      - mercado-net
+
+volumes:
+  postgres_data:
+
+networks:
+  mercado-net:
